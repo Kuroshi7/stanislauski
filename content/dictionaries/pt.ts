@@ -101,6 +101,23 @@ export const pt: Dict = {
       },
     },
   },
+  pipelineDemo: {
+    kicker: "DEMO AO VIVO",
+    note: "Simulação no seu navegador — o desenho (fila, idempotência, dead-letter) é o mesmo que roda em produção.",
+    inject: "INJETAR EVENTO",
+    injecting: "EVENTO EM VOO",
+    idle: "aguardando evento — injete um para ver o caminho",
+    log: {
+      received: "recebido",
+      queued: "enfileirado",
+      dedup: "dedup ok · sem duplicata",
+      processed: "processado ✓",
+      failed: "falha no processamento ✕",
+      deadletter: "→ dead-letter · nada se perde",
+      retrying: "reprocessando…",
+      processedRetry: "processado na 2ª tentativa ✓",
+    },
+  },
   work: {
     kicker: "TRABALHOS",
     title: "O QUE JÁ ESTÁ RODANDO",

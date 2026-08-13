@@ -72,6 +72,25 @@ export type Dict = {
     lead: string;
     items: Record<ServiceId, ServiceCopy>;
   };
+  /** Demo viva na estação de pipelines: um evento injetado atravessa os estágios. */
+  pipelineDemo: {
+    kicker: string;
+    /** Honestidade: é simulação, e dizer isso é postura — não enfraquece. */
+    note: string;
+    inject: string;
+    injecting: string;
+    idle: string;
+    log: {
+      received: string;
+      queued: string;
+      dedup: string;
+      processed: string;
+      failed: string;
+      deadletter: string;
+      retrying: string;
+      processedRetry: string;
+    };
+  };
   work: {
     kicker: string;
     title: string;

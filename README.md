@@ -73,6 +73,30 @@ parede de texto no meio do corredor.
 O desenho do corredor sai do próprio logotipo, que tem traços de circuito dentro
 das letras: a marca se desfaz no hero e vira o caminho.
 
+### A demo de pipeline
+
+A estação de pipelines não descreve o serviço: demonstra. O botão **INJETAR
+EVENTO** solta um pulso com identidade (`evt_a3f2`) num trilho autoral do
+corredor, atravessando quatro portões — recebido → fila → dedup → processado —
+enquanto o painel imprime o log com a latência **real** de cada trecho (o número
+que o visitante lê é o tempo que ele acabou de assistir).
+
+O roteiro é fixo no começo de propósito: o primeiro voo sempre passa limpo, o
+segundo sempre cai na **dead-letter** e é reprocessado — quem clicou de novo
+merece ver a falha ser absorvida, que é o argumento comercial inteiro. Do
+terceiro em diante a falha vira sorteio.
+
+| Arquivo | Papel |
+| --- | --- |
+| `lib/pipeline-demo.ts` | A máquina de estados. Publica um sinal contínuo (posição, flashes) mutado por rAF e uma loja de linhas de log — a mesma divisão sinal/loja do resto do site. |
+| `components/journey/PipelineDemo.tsx` | O painel: botão + log de altura fixa (painel de estação não pode mudar de tamanho com interação). |
+| `components/webgl/EventRail.tsx` | O trilho, os portões e o pulso protagonista. Deriva as posições de `cameraZ`, então sobrevive a mudanças no `GAP`. |
+
+Tudo simulação client-side — o site continua estático, e o painel diz isso em
+texto: assumir a simulação é postura; fingir dado real seria cara de template.
+No modo documento (e sem WebGL) a máquina é a mesma e o log conta a história
+sozinho. Um evento por vez: o botão desabilita durante o voo.
+
 ### Dois modos de apresentação
 
 | Modo | Quando | O que é |

@@ -97,6 +97,23 @@ export const en: Dict = {
       },
     },
   },
+  pipelineDemo: {
+    kicker: "LIVE DEMO",
+    note: "A simulation in your browser — the design (queue, idempotency, dead-letter) is the same one running in production.",
+    inject: "INJECT EVENT",
+    injecting: "EVENT IN FLIGHT",
+    idle: "waiting for an event — inject one to see the path",
+    log: {
+      received: "received",
+      queued: "queued",
+      dedup: "dedup ok · no duplicate",
+      processed: "processed ✓",
+      failed: "processing failed ✕",
+      deadletter: "→ dead-letter · nothing is lost",
+      retrying: "reprocessing…",
+      processedRetry: "processed on 2nd attempt ✓",
+    },
+  },
   work: {
     kicker: "WORK",
     title: "WHAT'S ALREADY RUNNING",

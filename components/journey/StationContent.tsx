@@ -14,6 +14,7 @@ import {
   whatsappLink,
 } from "@/content/site";
 import { cn, pad2 } from "@/lib/utils";
+import PipelineDemo from "./PipelineDemo";
 
 /**
  * O conteúdo de uma estação.
@@ -100,6 +101,11 @@ function Service({
           </li>
         ))}
       </ul>
+
+      {/* A estação de pipelines não DESCREVE o serviço: demonstra. O visitante
+          injeta um evento e o vê atravessar fila, dedup e dead-letter — na cena
+          quando há corredor, no log quando não há. */}
+      {serviceId === "pipelines" ? <PipelineDemo copy={dict.pipelineDemo} /> : null}
 
       {/* Onde estamos dentro da região de serviços */}
       <div className="mt-7 flex gap-1.5" aria-hidden>

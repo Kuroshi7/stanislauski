@@ -6,6 +6,7 @@ import { Bloom, EffectComposer, Vignette } from "@react-three/postprocessing";
 import * as THREE from "three";
 
 import Corridor from "./Corridor";
+import EventRail from "./EventRail";
 import LogoPlane from "./LogoPlane";
 import { cameraZ } from "./journey";
 import type { Quality } from "./useQuality";
@@ -72,6 +73,10 @@ export default function Scene({
     <>
       <Flight journeyRef={journeyRef} />
       <Corridor stations={stations} dense={high} />
+
+      {/* O trilho da demo de pipeline: barato o bastante para os dois tiers —
+          uma linha, quatro portões e um ponto. */}
+      <EventRail />
 
       {/* A textura do logotipo carrega de forma assíncrona; sem o limite de
           suspense, o R3F derruba a árvore inteira enquanto ela não chega. */}
