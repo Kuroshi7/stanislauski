@@ -42,7 +42,10 @@ export default function Nav({ locale, nav, prefill }: Props) {
   }, []);
 
   /** Troca de idioma mantendo a seção em que a pessoa estava. */
-  const otherHref = `/${nav.switchTo}`;
+  const languages = [
+    { code: "pt" as const, flag: "🇧🇷", label: "Português" },
+    { code: "en" as const, flag: "🇺🇸", label: "English" },
+  ];
 
   return (
     <>
@@ -79,13 +82,26 @@ export default function Nav({ locale, nav, prefill }: Props) {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Link
-              href={otherHref}
-              className="mono-label hidden border border-line px-3 py-2 text-bone-faint transition-colors hover:border-acid hover:text-acid sm:block"
-              hrefLang={nav.switchTo}
-            >
-              {nav.switchTo.toUpperCase()}
-            </Link>
+            <div className="hidden items-center gap-1 border border-line px-1.5 py-1 sm:flex" aria-label="Idioma">
+              {languages.map((language) => (
+                <Link
+                  key={language.code}
+                  href={`/${language.code}`}
+                  hrefLang={language.code}
+                  aria-label={language.label}
+                  aria-current={locale === language.code ? "page" : undefined}
+                  title={language.label}
+                  className={cn(
+                    "flex h-7 w-8 items-center justify-center text-base grayscale transition-all hover:grayscale-0",
+                    locale === language.code
+                      ? "bg-acid/15 grayscale-0"
+                      : "opacity-55 hover:opacity-100",
+                  )}
+                >
+                  <span aria-hidden>{language.flag}</span>
+                </Link>
+              ))}
+            </div>
 
             <a
               href={whatsappLink(prefill)}
@@ -144,14 +160,27 @@ export default function Nav({ locale, nav, prefill }: Props) {
                 >
                   {nav.cta}
                 </a>
-                <Link
-                  href={otherHref}
-                  onClick={() => setOpen(false)}
-                  className="mono-label border border-line px-5 py-3.5 text-bone-dim"
-                  hrefLang={nav.switchTo}
-                >
-                  {nav.switchToLabel}
-                </Link>
+                <div className="flex items-center gap-1 border border-line p-1.5" aria-label="Idioma">
+                  {languages.map((language) => (
+                    <Link
+                      key={language.code}
+                      href={`/${language.code}`}
+                      onClick={() => setOpen(false)}
+                      hrefLang={language.code}
+                      aria-label={language.label}
+                      aria-current={locale === language.code ? "page" : undefined}
+                      title={language.label}
+                      className={cn(
+                        "flex h-10 w-11 items-center justify-center text-xl grayscale transition-all hover:grayscale-0",
+                        locale === language.code
+                          ? "bg-acid/15 grayscale-0"
+                          : "opacity-55 hover:opacity-100",
+                      )}
+                    >
+                      <span aria-hidden>{language.flag}</span>
+                    </Link>
+                  ))}
+                </div>
               </div>
             </div>
           </motion.div>
