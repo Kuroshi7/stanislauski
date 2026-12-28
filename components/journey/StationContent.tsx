@@ -49,9 +49,17 @@ function Manifesto({ dict }: { dict: Dict }) {
       <h2 className="display text-[clamp(2.2rem,5.4vw,4.4rem)] text-bone">
         {dict.manifesto.title}
       </h2>
-      <p className="mt-6 max-w-xl text-lg leading-[1.7] text-bone-dim">
+      <p className="mt-6 max-w-xl text-lg font-medium leading-[1.7] text-bone-dim">
         {dict.manifesto.body}
       </p>
+      <div className="mt-8 grid grid-cols-2 gap-px bg-line sm:grid-cols-4">
+        {dict.manifesto.metrics.map((metric) => (
+          <div key={metric.label} className="bg-ink/90 p-3">
+            <p className="display text-2xl text-acid">{metric.value}</p>
+            <p className="mt-1 text-xs leading-snug text-bone-faint">{metric.label}</p>
+          </div>
+        ))}
+      </div>
       <figure className="mt-8 border-t border-line pt-6">
         <blockquote className="display max-w-2xl text-[clamp(1.2rem,2.6vw,2rem)] leading-[1.05] text-acid">
           “{dict.manifesto.pullquote}”
@@ -123,6 +131,34 @@ function Service({
   );
 }
 
+function Competencies({ dict }: { dict: Dict }) {
+  return (
+    <>
+      <h2 className="display text-[clamp(2rem,4.8vw,3.8rem)] text-bone">
+        {dict.competencies.title}
+      </h2>
+      <p className="mt-5 max-w-xl text-lg leading-relaxed text-bone-dim">
+        {dict.competencies.lead}
+      </p>
+
+      <div className="mt-7 grid gap-px bg-line sm:grid-cols-2">
+        {dict.competencies.items.map((item, index) => (
+          <article key={item.title} className="bg-ink/90 p-4">
+            <span className="mono-label text-acid">{pad2(index + 1)}</span>
+            <h3 className="mt-3 text-lg font-medium tracking-tight text-bone">{item.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-bone-dim">{item.body}</p>
+            <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 border-t border-line pt-2.5">
+              {item.tags.map((tag) => (
+                <li key={tag} className="mono-label text-acid/85">{tag}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </>
+  );
+}
+
 function Case({ dict, caseId }: { dict: Dict; caseId: string }) {
   const [open, setOpen] = useState(false);
 
@@ -159,10 +195,27 @@ function Case({ dict, caseId }: { dict: Dict; caseId: string }) {
         </span>
       </div>
 
-      <h2 className="mt-5 max-w-2xl text-[clamp(1.4rem,3vw,2.4rem)] leading-snug text-bone">
+      <h2 className="mt-5 max-w-2xl text-[clamp(1.4rem,3vw,2.4rem)] font-medium leading-snug text-bone">
         {copy.headline}
       </h2>
       <p className="mt-3 text-sm text-bone-faint">{copy.context}</p>
+      <p className="mono-label mt-2 text-bone-faint">
+        {labels.role}: <span className="text-bone-dim">{copy.role}</span>
+      </p>
+
+      {caseId === "tamy" ? (
+        <div className="mt-6 border-y border-acid-deep/60 py-4">
+          <p className="mono-label text-acid">{dict.work.tamyFocus.label}</p>
+          <div className="mt-3 grid gap-3 sm:grid-cols-3">
+            {dict.work.tamyFocus.items.map((item) => (
+              <div key={item.title} className="border-l border-line-strong pl-3">
+                <h3 className="text-sm font-medium text-bone">{item.title}</h3>
+                <p className="mt-1 text-xs leading-relaxed text-bone-dim">{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : null}
 
       <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
         <button
@@ -333,6 +386,7 @@ function Contact({ dict }: { dict: Dict }) {
 
 const REGION_LABEL: Record<Station["region"], (dict: Dict) => string> = {
   position: (dict) => dict.manifesto.kicker,
+  competencies: (dict) => dict.competencies.kicker,
   services: (dict) => dict.services.kicker,
   work: (dict) => dict.work.kicker,
   process: (dict) => dict.process.kicker,
@@ -347,6 +401,8 @@ export function stationLabel(station: Station, dict: Dict) {
       return dict.work.items[station.caseId].client;
     case "manifesto":
       return dict.manifesto.title;
+    case "competencies":
+      return dict.competencies.title;
     case "process":
       return dict.process.kicker;
     case "contact":
@@ -374,6 +430,7 @@ export default function StationContent({
       <Eyebrow index={index} total={total} label={REGION_LABEL[station.region](dict)} />
 
       {station.kind === "manifesto" ? <Manifesto dict={dict} /> : null}
+      {station.kind === "competencies" ? <Competencies dict={dict} /> : null}
       {station.kind === "service" ? (
         <Service dict={dict} serviceId={station.serviceId} />
       ) : null}

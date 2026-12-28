@@ -3,15 +3,16 @@ import type { Dict } from "./types";
 export const pt: Dict = {
   htmlLang: "pt-BR",
   meta: {
-    title: "STANISLAUSKI — Integrações, IA aplicada e infraestrutura",
+    title: "Victor Soffi — Software Engineer · AI / LLM · Backend",
     description:
-      "Integrações bancárias e de PDV, agentes de IA com RAG e guardrails, pipelines de dados e e-commerce. Engenharia para a camada que não pode cair.",
+      "Software Engineer especializado em IA/LLM, backend, integrações e infraestrutura para produtos confiáveis em produção.",
   },
   nav: {
     items: [
+      { href: "#perfil", label: "Perfil" },
+      { href: "#competencias", label: "Competências" },
+      { href: "#trabalhos", label: "Experiência" },
       { href: "#servicos", label: "Serviços" },
-      { href: "#trabalhos", label: "Trabalhos" },
-      { href: "#processo", label: "Como funciona" },
       { href: "#contato", label: "Contato" },
     ],
     cta: "Falar agora",
@@ -23,11 +24,11 @@ export const pt: Dict = {
   hero: {
     status: "SISTEMAS OPERACIONAIS",
     availability: "AGENDA ABERTA",
-    brandAlt: "STANISLAUSKI — engenharia de integração e IA aplicada",
-    tagline: "Integração · IA aplicada · Infraestrutura",
-    lead: "Se quebra em produção, é aqui que a gente é chamado.",
+    brandAlt: "Victor Soffi — Software Engineer, AI e backend",
+    tagline: "Software Engineer · AI / LLM · Backend",
+    lead: "Construo produtos de IA e sistemas de backend que continuam confiáveis quando chegam em produção.",
     ctaPrimary: "Chamar no WhatsApp",
-    ctaSecondary: "Ver trabalhos",
+    ctaSecondary: "Ver experiência",
     scrollHint: "role",
   },
   interludes: [
@@ -36,11 +37,44 @@ export const pt: Dict = {
     "O DADO VIRA DECISÃO",
   ],
   manifesto: {
-    kicker: "POSIÇÃO",
-    title: "NÃO É O SITE QUE QUEBRA",
-    body: "Projeto não morre no layout. Morre quando o webhook do banco chega duplicado, o PDV devolve um JSON fora da documentação e o e-mail do pedido cai no spam. É essa camada que a gente opera.",
+    kicker: "PERFIL",
+    title: "VICTOR SOFFI / SOFTWARE ENGINEER",
+    body: "Engenheiro de software mid-level focado em sistemas de IA/LLM, backend e integrações para SaaS financeiro multi-tenant. Meu trabalho conecta produto, dados e infraestrutura: do tool-calling com guardrails ao evento persistido sem duplicidade.",
+    metrics: [
+      { value: "~40%", label: "menos custo de infraestrutura" },
+      { value: "90%", label: "mais rápido em backups" },
+      { value: "60M+", label: "linhas em base de dados" },
+      { value: "1M+", label: "BRL/mês por cliente" },
+    ],
     pullquote: "Se passou nos testes de primeira, provavelmente ainda não foi testado.",
     pullquoteAttr: "método da casa",
+  },
+  competencies: {
+    kicker: "COMPETÊNCIAS",
+    title: "O QUE EU SEI FAZER DE PONTA A PONTA",
+    lead: "Da decisão do modelo ao dado persistido: engenharia para transformar complexidade em operação confiável.",
+    items: [
+      {
+        title: "IA / LLM em produção",
+        body: "Assistentes com tool-calling, RAG, guardrails, confirmação antes de escrever e avaliação contínua.",
+        tags: ["LangChain", "LangGraph", "Langfuse", "RAG"],
+      },
+      {
+        title: "Backend e dados",
+        body: "Serviços e jobs que preservam integridade em SaaS multi-tenant, com modelagem, backfills e observabilidade.",
+        tags: ["Go", "Java", "Node.js", "PostgreSQL"],
+      },
+      {
+        title: "Integrações de negócio",
+        body: "WhatsApp, PDV, delivery, bancos e documentos conectados sem transformar exceção em perda de receita.",
+        tags: ["POS", "Pix", "Open Finance", "Webhooks"],
+      },
+      {
+        title: "Cloud e confiabilidade",
+        body: "Infraestrutura reproduzível, filas, migrações e custos sob controle para o sistema continuar de pé.",
+        tags: ["GCP", "Kubernetes", "Docker", "RabbitMQ"],
+      },
+    ],
   },
   services: {
     kicker: "SERVIÇOS",
@@ -119,9 +153,9 @@ export const pt: Dict = {
     },
   },
   work: {
-    kicker: "TRABALHOS",
-    title: "O QUE JÁ ESTÁ RODANDO",
-    lead: "Uma linha por caso. O detalhe técnico abre se você quiser.",
+    kicker: "EXPERIÊNCIA",
+    title: "ONDE EU JÁ ENTREGUEI",
+    lead: "Experiência selecionada, papel desempenhado e impacto técnico em cada projeto.",
     labels: {
       detail: "detalhe técnico",
       detailClose: "fechar",
@@ -131,6 +165,14 @@ export const pt: Dict = {
       role: "Papel",
       visit: "visitar",
       repo: "código",
+    },
+    tamyFocus: {
+      label: "ESCOPO NA TAMY",
+      items: [
+        { title: "Produto de IA", body: "Assistente financeiro em WhatsApp e web chat, com dados curados, ações seguras e avaliação contínua." },
+        { title: "Plataforma de dados", body: "Ingestão de vendas, catálogo, despesas e documentos de POS e delivery." },
+        { title: "Confiabilidade", body: "~40% menos custo de infra e backups 90% mais rápidos em bases com 60M+ linhas." },
+      ],
     },
     items: {
       tamy: {
@@ -269,6 +311,7 @@ export const pt: Dict = {
     tagline: "Engenharia de integração, IA aplicada e infraestrutura.",
     portfolio: "Portfólio técnico",
     github: "GitHub",
+    linkedin: "LinkedIn",
     partner: "Parceria",
     rights: "Todos os direitos reservados.",
     backToTop: "topo",

@@ -3,15 +3,16 @@ import type { Dict } from "./types";
 export const en: Dict = {
   htmlLang: "en",
   meta: {
-    title: "STANISLAUSKI — Integrations, applied AI and infrastructure",
+    title: "Victor Soffi — Software Engineer · AI / LLM · Backend",
     description:
-      "Banking and POS integrations, AI agents with RAG and guardrails, data pipelines and commerce. Engineering for the layer that cannot go down.",
+      "Software Engineer focused on AI/LLM, backend, integrations and infrastructure for reliable products in production.",
   },
   nav: {
     items: [
+      { href: "#perfil", label: "Profile" },
+      { href: "#competencias", label: "Capabilities" },
+      { href: "#trabalhos", label: "Experience" },
       { href: "#servicos", label: "Services" },
-      { href: "#trabalhos", label: "Work" },
-      { href: "#processo", label: "How it works" },
       { href: "#contato", label: "Contact" },
     ],
     cta: "Start a conversation",
@@ -23,20 +24,53 @@ export const en: Dict = {
   hero: {
     status: "SYSTEMS OPERATIONAL",
     availability: "TAKING ON WORK",
-    brandAlt: "STANISLAUSKI — integration engineering and applied AI",
-    tagline: "Integration · Applied AI · Infrastructure",
-    lead: "When it breaks in production, this is who gets called.",
+    brandAlt: "Victor Soffi — Software Engineer, AI and backend",
+    tagline: "Software Engineer · AI / LLM · Backend",
+    lead: "I build AI products and backend systems that stay reliable when they reach production.",
     ctaPrimary: "Message on WhatsApp",
-    ctaSecondary: "See the work",
+    ctaSecondary: "See experience",
     scrollHint: "scroll",
   },
   interludes: ["DATA ARRIVES", "DATA MOVES", "DATA BECOMES A DECISION"],
   manifesto: {
-    kicker: "POSITION",
-    title: "THE SITE ISN'T WHAT BREAKS",
-    body: "Projects don't die in the layout. They die when the bank's webhook arrives twice, the POS returns a JSON shape that isn't in the docs, and the order email lands in spam. That layer is what we operate.",
+    kicker: "PROFILE",
+    title: "VICTOR SOFFI / SOFTWARE ENGINEER",
+    body: "Mid-level Software Engineer focused on AI/LLM systems, backend and integrations for multi-tenant financial SaaS. My work connects product, data and infrastructure: from tool-calling with guardrails to persisted events without duplication.",
+    metrics: [
+      { value: "~40%", label: "lower infrastructure cost" },
+      { value: "90%", label: "faster backups" },
+      { value: "60M+", label: "rows in a database" },
+      { value: "1M+", label: "BRL/month per client" },
+    ],
     pullquote: "If it passed on the first try, it probably hasn't been tested yet.",
     pullquoteAttr: "house method",
+  },
+  competencies: {
+    kicker: "CAPABILITIES",
+    title: "WHAT I BUILD END TO END",
+    lead: "From model decisions to persisted data: engineering that turns complexity into reliable operations.",
+    items: [
+      {
+        title: "Production AI / LLM",
+        body: "Tool-calling assistants, RAG, guardrails, confirmation before writes and continuous evaluation.",
+        tags: ["LangChain", "LangGraph", "Langfuse", "RAG"],
+      },
+      {
+        title: "Backend and data",
+        body: "Services and jobs that preserve integrity in multi-tenant SaaS, with modeling, backfills and observability.",
+        tags: ["Go", "Java", "Node.js", "PostgreSQL"],
+      },
+      {
+        title: "Business integrations",
+        body: "WhatsApp, POS, delivery, banking and documents connected without turning exceptions into lost revenue.",
+        tags: ["POS", "Pix", "Open Finance", "Webhooks"],
+      },
+      {
+        title: "Cloud and reliability",
+        body: "Reproducible infrastructure, queues, migrations and cost under control so systems stay standing.",
+        tags: ["GCP", "Kubernetes", "Docker", "RabbitMQ"],
+      },
+    ],
   },
   services: {
     kicker: "SERVICES",
@@ -115,9 +149,9 @@ export const en: Dict = {
     },
   },
   work: {
-    kicker: "WORK",
-    title: "WHAT'S ALREADY RUNNING",
-    lead: "One line per case. The technical detail opens if you want it.",
+    kicker: "EXPERIENCE",
+    title: "WHERE I HAVE DELIVERED",
+    lead: "Selected experience, role and technical impact for each project.",
     labels: {
       detail: "technical detail",
       detailClose: "close",
@@ -127,6 +161,14 @@ export const en: Dict = {
       role: "Role",
       visit: "visit",
       repo: "source",
+    },
+    tamyFocus: {
+      label: "SCOPE AT TAMY",
+      items: [
+        { title: "AI product", body: "Financial assistant on WhatsApp and web chat, with curated data, safe actions and continuous evaluation." },
+        { title: "Data platform", body: "Ingestion for sales, catalog, expenses and documents from POS and delivery platforms." },
+        { title: "Reliability", body: "~40% lower infrastructure cost and 90% faster backups on 60M+ row databases." },
+      ],
     },
     items: {
       tamy: {
@@ -264,6 +306,7 @@ export const en: Dict = {
     tagline: "Integration engineering, applied AI and infrastructure.",
     portfolio: "Technical portfolio",
     github: "GitHub",
+    linkedin: "LinkedIn",
     partner: "Partnership",
     rights: "All rights reserved.",
     backToTop: "top",

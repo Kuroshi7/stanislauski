@@ -43,6 +43,16 @@ export default function Footer({ footer }: { footer: Dict["footer"] }) {
             </li>
             <li>
               <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mono-label link-wipe text-bone-dim hover:text-acid"
+              >
+                {footer.linkedin} ↗
+              </a>
+            </li>
+            <li>
+              <a
                 href={site.partner.url}
                 target="_blank"
                 rel="noopener noreferrer"

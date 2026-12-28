@@ -22,7 +22,8 @@ export const site = {
   whatsapp: "5541988887251",
   whatsappDisplay: "+55 41 98888-7251",
   github: "https://github.com/Kuroshi7",
-  portfolio: "https://victorsoffi.com",
+  linkedin: "https://linkedin.com/in/victor-soffi-web-dev",
+  portfolio: "https://victorsoffi.vercel.app",
   partner: { name: "OPOLZ Studio", url: "https://www.opolzstudio.com" },
 } as const;
 
@@ -66,6 +67,9 @@ export const serviceStack: Record<ServiceId, string[]> = {
     "RabbitMQ",
     "Idempotência",
     "Dead-letter",
+    "LangGraph",
+    "Langfuse",
+    "Grafana",
     "Kubernetes",
     "GCP",
     "Docker",
@@ -117,7 +121,7 @@ export const cases: CaseMeta[] = [
     href: "https://tamy.ai",
     repo: null,
     image: "/porco.png",
-    stack: ["RabbitMQ", "GCP", "Kubernetes", "Node", "Python", "LangChain"],
+    stack: ["RabbitMQ", "GCP", "Kubernetes", "Node", "Python", "LangChain", "Langfuse"],
     service: "pipelines",
   },
   {

@@ -35,10 +35,8 @@ function Clock() {
 }
 
 /**
- * O hero é quase vazio de propósito: o centro da tela pertence ao logotipo, que
- * é renderizado dentro da cena WebGL. O HTML segura as bordas — telemetria em
- * cima, oferta e ação embaixo — e o título acessível, que o leitor de tela
- * anuncia no lugar da marca desenhada.
+ * O hero mantém o logotipo como centro visual, mas usa a borda inferior para
+ * responder rapidamente quem é, em que atua e qual tipo de sistema entrega.
  */
 export default function Hero({ hero, prefill }: { hero: Dict["hero"]; prefill: string }) {
   return (

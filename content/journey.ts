@@ -13,6 +13,7 @@ import { cases, type CaseId, type ServiceId } from "@/content/site";
 
 export type Station =
   | { id: string; kind: "manifesto"; region: "position"; anchor?: string }
+  | { id: string; kind: "competencies"; region: "competencies"; anchor?: string }
   | { id: string; kind: "service"; region: "services"; serviceId: ServiceId; anchor?: string }
   | { id: string; kind: "case"; region: "work"; caseId: CaseId; anchor?: string }
   | { id: string; kind: "process"; region: "process"; anchor?: string }
@@ -32,16 +33,8 @@ export const SERVICE_ORDER: ServiceId[] = [
 export const STATION_VH = 78;
 
 export const STATIONS: Station[] = [
-  { id: "manifesto", kind: "manifesto", region: "position" },
-
-  ...SERVICE_ORDER.map((serviceId, index) => ({
-    id: `service-${serviceId}`,
-    kind: "service" as const,
-    region: "services" as const,
-    serviceId,
-    // Só a primeira de cada região recebe âncora: é para lá que o menu leva.
-    anchor: index === 0 ? "servicos" : undefined,
-  })),
+  { id: "manifesto", kind: "manifesto", region: "position", anchor: "perfil" },
+  { id: "competencies", kind: "competencies", region: "competencies", anchor: "competencias" },
 
   ...cases.map((meta, index) => ({
     id: `case-${meta.id}`,
@@ -49,6 +42,14 @@ export const STATIONS: Station[] = [
     region: "work" as const,
     caseId: meta.id,
     anchor: index === 0 ? "trabalhos" : undefined,
+  })),
+
+  ...SERVICE_ORDER.map((serviceId, index) => ({
+    id: `service-${serviceId}`,
+    kind: "service" as const,
+    region: "services" as const,
+    serviceId,
+    anchor: index === 0 ? "servicos" : undefined,
   })),
 
   { id: "process", kind: "process", region: "process", anchor: "processo" },

@@ -28,6 +28,12 @@ export type ProcessStep = {
   output: string;
 };
 
+export type Competency = {
+  title: string;
+  body: string;
+  tags: string[];
+};
+
 /**
  * Contrato único das duas línguas. Adicionar uma chave aqui quebra o build
  * até que PT e EN sejam atualizados — é de propósito: evita idioma órfão.
@@ -63,8 +69,15 @@ export type Dict = {
     kicker: string;
     title: string;
     body: string;
+    metrics: { value: string; label: string }[];
     pullquote: string;
     pullquoteAttr: string;
+  };
+  competencies: {
+    kicker: string;
+    title: string;
+    lead: string;
+    items: Competency[];
   };
   services: {
     kicker: string;
@@ -105,6 +118,10 @@ export type Dict = {
       visit: string;
       repo: string;
     };
+    tamyFocus: {
+      label: string;
+      items: { title: string; body: string }[];
+    };
     items: Record<CaseId, CaseCopy>;
   };
   process: {
@@ -132,6 +149,7 @@ export type Dict = {
     tagline: string;
     portfolio: string;
     github: string;
+    linkedin: string;
     partner: string;
     rights: string;
     backToTop: string;
